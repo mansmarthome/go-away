@@ -66,7 +66,7 @@ The engine loads `@coraza.conf-recommended`, `@crs-setup.conf.example`, an optio
 
 `directives-file` is for site exceptions and extra CVE signatures. [examples/waf-ghost.conf](examples/waf-ghost.conf) is a starting point for Ghost: it allows `PUT`/`PATCH`/`DELETE`, and it stops XSS/SQLi/RCE scoring on editor body fields for `/ghost/api/admin/posts` and `/pages` only. URI and header checks on those requests still run. It is not loaded unless you point `directives-file` at it.
 
-Requires Go 1.25. The `go-away` binary is built with `-tags coraza.rule.no_regex_multiline`.
+Requires Go 1.26. The `go-away` binary is built with `-tags coraza.rule.no_regex_multiline`.
 
 ### Local ASN database (`--asn-db`)
 
@@ -107,7 +107,7 @@ Issues and pull requests for this fork belong there. The original project is [gi
 
 ## Installation and Setup
 
-This fork does not publish release binaries. Build from source with Go 1.25 (`golang:1.25-alpine3.21` in [`.drone.yml`](.drone.yml)). `CGO_ENABLED` must be `0`. CI builds `linux/amd64` and `linux/arm64`; set `GOOS` and `GOARCH` to cross-compile.
+This fork does not publish release binaries. Build from source with Go 1.26 (`golang:1.26-alpine3.22` in [`.drone.yml`](.drone.yml)). `CGO_ENABLED` must be `0`. CI builds `linux/amd64` and `linux/arm64`; set `GOOS` and `GOARCH` to cross-compile.
 
 ```sh
 mkdir -p .bin

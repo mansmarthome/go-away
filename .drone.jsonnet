@@ -82,8 +82,8 @@ local Build(mirror, go, alpine, os, arch) = {
     ]
 };
 
-local alpineVersion = "3.21";
-local goVersion = "1.25";
+local alpineVersion = "3.22";
+local goVersion = "1.26";
 
 local mirror = "https://mirror.gcr.io";
 

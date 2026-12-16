@@ -10,7 +10,8 @@ import (
 	"strings"
 
 	"git.gammaspectra.live/git/go-away/lib/settings"
-	"github.com/corazawaf/coraza-coreruleset/v4"
+	corazaconf "github.com/corazawaf/coraza-coreruleset/coraza/v3"
+	crs "github.com/corazawaf/coraza-coreruleset/crs/v4"
 	"github.com/corazawaf/coraza/v3"
 	"github.com/corazawaf/coraza/v3/experimental"
 	"github.com/corazawaf/coraza/v3/types"
@@ -37,7 +38,7 @@ func Compile(cfg settings.WAF, onMatch func(types.MatchedRule)) (*Engine, error)
 		return nil, err
 	}
 
-	conf := coraza.NewWAFConfig().WithRootFS(mergefs.Merge(coreruleset.FS, mergefsio.OSFS))
+	conf := coraza.NewWAFConfig().WithRootFS(mergefs.Merge(crs.FS, corazaconf.FS, mergefsio.OSFS))
 	if onMatch != nil {
 		conf = conf.WithErrorCallback(onMatch)
 	}
